@@ -12,6 +12,11 @@ Record → Learn → Evaluate → Adapt
 - Local-first training; no personal data in this repository.
 - Run agents only in games that explicitly permit them.
 
+## Use cases
+- Recognisable asynchronous rivals and self-sparring.
+- Player-authorised delegation of repetitive gameplay, where explicitly supported.
+- Developer SDK for game-specific adapters; first, validate one real game.
+
 ## Research
 Compare imitation methods, measure style fidelity on unseen scenarios, and test transfer across environments. Publish reproducible experiments, synthetic fixtures and limitations.
 
