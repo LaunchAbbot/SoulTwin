@@ -34,6 +34,17 @@ The planned local development and training baseline is a single AMD Ryzen 9 7950
 
 The research papers, benchmark protocols and reproducible synthetic research artefacts remain public. Production SDK/model-serving implementation is planned separately, private by default. No production-source licence or commercial service is currently available. A business hypothesis is free product access for eligible, explicitly authorised contributors to collective learning, with paid access for private deployments that do not contribute data. Raw source code and player data are never a prerequisite; contribution scope, privacy and incentives require validation.
 
+### Proposed licensing boundary
+
+| Material | Proposed licence |
+|---|---|
+| Original paper, documentation, published benchmark protocols and rights-cleared synthetic research data | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Standalone, intentionally released benchmark and reference code | [MIT](https://opensource.org/license/mit) |
+| Production SDK, integration tooling, training/serving implementation and production weights | Proprietary; separate commercial or qualifying contribution-based access terms, with no automatic source redistribution rights |
+| Contributor data, private replays, third-party code/weights and trademarks | Excluded; separate permissions and original applicable licences |
+
+The research licences permit reuse, including commercial reuse, of the covered materials; they do not grant rights to production assets, contributor records or the SoulTwin brand. Only rights-cleared original materials may be licensed. Third-party dependencies and notices must be inventoried and reviewed before distribution. Contributions require explicit purpose-specific authorisation; no rights to unrelated studio code or player data are transferred. This policy records the intended licence selection, not an operative grant: release-specific licence notices, copyright attribution and approval by the rights holder are required before activation. No existing rights are withdrawn.
+
 ## Research
 Compare imitation methods, measure style fidelity on unseen scenarios, and test transfer across environments. Publish reproducible experiments, synthetic fixtures and limitations.
 
