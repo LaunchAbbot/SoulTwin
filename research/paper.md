@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.3 · 30 December 2026**  
+**Living research paper · v0.4 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -45,7 +45,7 @@ Initial runs are planned for a local Ryzen 9 7950X, 128 GB RAM and RTX 3090 (24 
 
 During short network delays, a player-conditioned model could predict plausible movement more accurately than generic extrapolation. Compare it with last-input, constant-velocity and ordinary prediction baselines under controlled delay, jitter and packet loss. Measure positional error, correction jumps, tail latency, and fairness across styles.
 
-Two distinct modes are proposed: (1) temporary visual prediction, reconciled against confirmed input and authoritative state; (2) explicitly authorised digital-twin takeover, in game modes that permit it. In the latter, the server accepts the validated twin's legal actions as actual gameplay and can count damage, wins, losses and rating under the agreed rules. Define advance opt-in, bounded takeover duration, minimum profile confidence, transparent session markers, deterministic handback and fallback, and protections against intentional disconnection for a competitive advantage. Test fairness against equally skilled live players and both stronger/weaker replicas before allowing ranked use. A low-confidence replica is not entitled to automatic takeover. These are research hypotheses, not implemented network features or claims of lag-free play.
+Two distinct modes are proposed: (1) temporary visual prediction, reconciled against confirmed input and authoritative state; (2) explicitly authorised digital-twin takeover, in game modes that permit it. In the latter, the server accepts the validated twin's legal actions as actual gameplay and can count damage, wins, losses and rating under the agreed rules. Define advance opt-in, bounded takeover duration, minimum profile confidence, transparent session markers, deterministic handback and fallback, and protections against intentional disconnection for a competitive advantage. Test fairness against equally skilled live players and both stronger/weaker replicas before allowing ranked use. Expose a voluntary setting (automatic takeover on connection loss). Where the client records timestamped original input during a network gap, compare the twin's predictions against that subsequently received input, aligning the pre-action state and confidence. Use this as a distinct validation signal, not as ground truth for a diverged battle or as a retrospective rewrite of an authoritative takeover outcome. Never infer missing original input. A low-confidence replica is not entitled to automatic takeover. These are research hypotheses, not implemented network features or claims of lag-free play.
 
 ## 4. Responsible data use
 
