@@ -5,7 +5,7 @@
 1. Define state/action/reward adapter contract.
 2. Record demonstrations in an approved test environment.
 3. Compare skill-only baseline, behaviour cloning and style-conditioned policy.
-4. Evaluate held-out episodes: style fidelity, skill, generalisation and compute cost.
+4. Evaluate held-out episodes: style fidelity, skill, generalisation and compute cost. Measure learning curves across match counts; publish the minimum demonstrated sample size, not a promised number.
 5. Test transfer to a second permitted environment.
 6. Release reproducible code, synthetic fixtures and a paper when evidence supports it.
 
