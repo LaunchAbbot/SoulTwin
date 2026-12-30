@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.6 · 30 December 2026**  
+**Living research paper · v0.7 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -41,6 +41,12 @@ subject to a skill-appropriate, interesting and feasible training constraint. St
 Offer the player transparent, optional practice, collect a demonstration, update only the authorised profile, test on independent naturally sampled held-out bouts, and repeat. Compare against uniform random, frequency/coverage-balanced and skill-matched practice at equal player time and match count. Primary outcome: completed bouts (and minutes) to a fixed held-out style-fidelity threshold; secondary: uncertainty calibration, completion rate, performance across underrepresented contexts and generalisation. The initial target is at least 20% fewer recommended bouts than the strongest equal-access baseline at noninferior fidelity, with uncertainty intervals and a separate time-based result. See [benchmark matrix](benchmark-matrix.md).
 
 Active learning itself is established prior art. The proposed contribution is the integration and experimentally validated efficiency of a player-specific acquisition loop with context-aware game adapters, skill-controlled imitation, calibrated personal profiles and useful voluntary practice; generality is not claimed until tested in a second environment. No measurements or novelty guarantees yet.
+
+### Candidate research contribution: cohort-informed cold start
+
+Players can have similar styles without being equally skilled. Learn style prototypes from the authorised training population only, using behaviour conditional on matched contexts. With a few calibration bouts from a new player, estimate their soft membership in several nearby prototypes rather than assigning a permanent class; represent their profile as a weighted prior plus learned individual residual. Shrink toward the population prior when evidence is weak and allow membership and individual residual to evolve with new matches. A cohort must not become a stereotype or replace the person's own data.
+
+Test three initialisations at equal personal match counts, using the same held-out players, opponents, observations and update budget: (A) learn an individual policy/profile from scratch; (B) shared model with population-average initial profile; (C) shared model with similar-cohort prior plus individual update. Add a shuffled-cohort control, and isolate the effect of shared pretraining by including random/zero initial profiles on the same shared model. Fit clusters and choose hyperparameters strictly on training/development players, never using test identities or their holdouts. Compare time and number of training bouts to the same pre-registered style-fidelity threshold, including early points 5/10/30/100, confidence calibration and performance on unfamiliar, atypical or changing styles. Quantify shared pretraining cost separately. Prior work includes [Maia4All](https://arxiv.org/html/2507.21488v1): cohort priors are a hypothesis for this domain, not a new algorithmic invention or a demonstrated sample-efficiency result.
 
 ## 3. Experimental plan
 
