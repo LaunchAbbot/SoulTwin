@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.7 · 30 December 2026**  
+**Living research paper · v0.8 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -64,6 +64,18 @@ Initial runs are planned for a local Ryzen 9 7950X, 128 GB RAM and RTX 3090 (24 
 During short network delays, a player-conditioned model could predict plausible movement more accurately than generic extrapolation. Compare it with last-input, constant-velocity and ordinary prediction baselines under controlled delay, jitter and packet loss. Measure positional error, correction jumps, tail latency, and fairness across styles.
 
 Two distinct modes are proposed: (1) temporary visual prediction, reconciled against confirmed input and authoritative state; (2) explicitly authorised digital-twin takeover, in game modes that permit it. In the latter, the server accepts the validated twin's legal actions as actual gameplay and can count damage, wins, losses and rating under the agreed rules. Define advance opt-in, bounded takeover duration, minimum profile confidence, transparent session markers, deterministic handback and fallback, and protections against intentional disconnection for a competitive advantage. Test fairness against equally skilled live players and both stronger/weaker replicas before allowing ranked use. Expose a voluntary setting (automatic takeover on connection loss). Where the client records timestamped original input during a network gap, compare the twin's predictions against that subsequently received input, aligning the pre-action state and confidence. Use this as a distinct validation signal, not as ground truth for a diverged battle or as a retrospective rewrite of an authoritative takeover outcome. Never infer missing original input. A low-confidence replica is not entitled to automatic takeover. A brief link interruption is distinct from leaving the match: on a ranked session's explicit exit or expiry of its allowed reconnect window, the normal forfeit rules prevail. A separately initiated, permitted full-match delegation feature can use the same profile, but it is not an extension of automatic outage recovery. Its eligibility, rewards and fairness require independent testing. These are research hypotheses, not implemented network features or claims of lag-free play.
+
+### Real-time performance and model optimisation
+
+Train offline; serve a compact policy at the game's measured decision frequency, not necessarily every rendered frame. Establish an unoptimised FP32 baseline and a measured latency/quality budget. Optimise one change at a time, then evaluate successful combinations:
+
+- **Quantisation:** compare FP32, FP16 and INT8, and smaller encodings of the personal vector separately. Use development-only calibration; test post-training quantisation first and quantisation-aware training only if needed. Report actual supported kernels, conversion and operator overhead, memory and style loss; fewer bits do not guarantee faster inference on a particular device.
+- **Small architectures:** compare a compact MLP, a small decision tree where appropriate, and the simplest shared conditional policy, sweeping width/depth and personal vector size. Keep nearest-neighbour retrieval and independent BC as controls; optimise lookup only if measured necessary.
+- **Input feature reduction:** ablate redundant or expensive observations/history; retain the features necessary to identify style and legal actions. Measure extraction/preprocessing time as part of end-to-end latency, not just neural forward time. Preserve rare situations and separate skill from style.
+- **Distillation:** train a smaller student from the stronger teacher's action distributions and authorised demonstrations. Compare supervised cloning alone against distillation under the same data/compute budget, verify individual characteristics and closed-loop behaviour rather than simply matching teacher confidence.
+- **Serving:** measure model load, cold and warm p50/p95/p99 inference, CPU and GPU peak memory, missed decision deadlines and frame-rate regression on the reference hardware and target low/mid-range mobile hardware. Evaluate single-agent and concurrent/team scaling, full pipeline latency and thermal sustained performance. No remote LLM calls in the critical gameplay loop by default.
+
+Compare all variants on held-out bouts, opponent/skill-matched situations and identical legal-action projection. Plot style fidelity vs latency, memory and energy; select a non-dominated configuration that meets the actual game deadline and predeclared fidelity noninferiority margin. If no variant passes, reduce decision frequency or architecture only where game behaviour remains valid, or retain the simpler baseline. Measure before claiming speedups. See [benchmark matrix](benchmark-matrix.md).
 
 ## 4. Responsible data use
 
