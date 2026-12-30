@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.5 · 30 December 2026**  
+**Living research paper · v0.6 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -29,6 +29,18 @@ Commercial products establish the use case, not a publicly reproducible algorith
 5. **Serve:** Expose a permitted in-game sparring partner through a game adapter. The core SDK is independent of any agent protocol; a future MCP interface could make the toolkit accessible to agents.
 
 The shared machinery is reusable, not necessarily the same model or embedding across all games. Transfer between games is a research question. A 64-byte profile is a compression hypothesis, not a design constraint.
+
+### Candidate research contribution: uncertainty-guided player-specific practice
+
+Rather than passively waiting for more demonstrations, consider a closed acquisition loop that learns *what it does not yet know about this player*. For an authorised profile z with observed demonstrations D, maintain uncertainty over its predicted choices q(a | s,z,D). A training scenario c specifies an opponent, role, difficulty and initial conditions. Rank permitted scenarios using an estimated acquisition utility
+
+`U(c) = E[reduction in predictive uncertainty on target contexts after observing a bout in c] / E[active player minutes]`
+
+subject to a skill-appropriate, interesting and feasible training constraint. Start with simple empirical coverage and ensemble/disagreement estimates; compare confidence calibration and, if justified, a posterior/information-gain approximation. Do not interpret a rare situation as useful unless it improves uncertainty on independent target contexts. Avoid favouring easy or risky scenarios solely for data collection.
+
+Offer the player transparent, optional practice, collect a demonstration, update only the authorised profile, test on independent naturally sampled held-out bouts, and repeat. Compare against uniform random, frequency/coverage-balanced and skill-matched practice at equal player time and match count. Primary outcome: completed bouts (and minutes) to a fixed held-out style-fidelity threshold; secondary: uncertainty calibration, completion rate, performance across underrepresented contexts and generalisation. The initial target is at least 20% fewer recommended bouts than the strongest equal-access baseline at noninferior fidelity, with uncertainty intervals and a separate time-based result. See [benchmark matrix](benchmark-matrix.md).
+
+Active learning itself is established prior art. The proposed contribution is the integration and experimentally validated efficiency of a player-specific acquisition loop with context-aware game adapters, skill-controlled imitation, calibrated personal profiles and useful voluntary practice; generality is not claimed until tested in a second environment. No measurements or novelty guarantees yet.
 
 ## 3. Experimental plan
 
