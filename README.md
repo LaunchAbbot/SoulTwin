@@ -31,6 +31,8 @@ The planned local development and training baseline is a single AMD Ryzen 9 7950
 ## Research
 Compare imitation methods, measure style fidelity on unseen scenarios, and test transfer across environments. Publish reproducible experiments, synthetic fixtures and limitations.
 
+Read the [living research paper](research/paper.md).
+
 See [research plan](research/README.md), [project rules](AGENTS.md).
 
 **Status:** research inception. SDK and adapters are not yet available.
