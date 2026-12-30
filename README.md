@@ -25,6 +25,7 @@ The planned local development and training baseline is a single AMD Ryzen 9 7950
 
 ## Use cases
 - Recognisable asynchronous rivals and self-sparring.
+- Counterfactual self-sparring (primary research hypothesis): identify a recurring habit, test a minimally edited twin that preserves the rest of the player's style, and compare training against it with ordinary self-sparring and advice alone. See the [research method](research/paper.md#primary-candidate-research-contribution-counterfactual-self-sparring).
 - Opponent-specific sparring to test whether an individual style replica can help players prepare for specific opponents (research hypothesis).
 - Personalised network resilience: predict motion during short delays; with explicit player opt-in and game-mode rules, allow a validated digital twin to temporarily take over when disconnected. Research hypotheses; measure fairness and accuracy.
 - Player-authorised delegation of repetitive gameplay, where explicitly supported.
