@@ -30,6 +30,10 @@ The planned local development and training baseline is a single AMD Ryzen 9 7950
 - Player-authorised delegation of repetitive gameplay, where explicitly supported.
 - Developer SDK for game-specific adapters; first, validate one real game.
 
+## Research and production boundaries
+
+The research papers, benchmark protocols and reproducible synthetic research artefacts remain public. Production SDK/model-serving implementation is planned separately, private by default. No production-source licence or commercial service is currently available. A business hypothesis is free product access for eligible, explicitly authorised contributors to collective learning, with paid access for private deployments that do not contribute data. Raw source code and player data are never a prerequisite; contribution scope, privacy and incentives require validation.
+
 ## Research
 Compare imitation methods, measure style fidelity on unseen scenarios, and test transfer across environments. Publish reproducible experiments, synthetic fixtures and limitations.
 
