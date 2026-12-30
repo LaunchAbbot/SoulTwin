@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.12 · 30 December 2026**  
+**Living research paper · v0.13 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -104,6 +104,12 @@ A code licence alone is unlikely to provide durable differentiation if implement
 Investigate two access paths: (1) free access to the production toolkit or improved models for eligible studios that voluntarily contribute explicitly authorised learning signals; (2) paid access for a studio that retains its data privately, including self-hosted deployment or optional managed service. A studio need not share its private codebase. Test what minimum contribution is actually useful; consider privacy-preserving aggregates or local training contributions, not raw player records by default. Even model updates may leak information; assess privacy/security risks, consent and governance before enabling any transfer. Studio agreement alone is not a substitute for appropriate player permissions. Clear opt-in, purpose, retention/deletion, revocation and provenance are prerequisites; do not resell personal player data.
 
 Hypothesised value is a continuously validated learning system, permissioned diverse data, adapter ecosystem and lower integration/operating cost, not secrecy alone. Test whether participants actually benefit from pooled permitted learning versus a local-only baseline and whether independent studios will adopt or pay. Measure qualified adoption, opt-in/opt-out, data quality and useful contribution, uplift on held-out games, compute and support cost per active profile, willingness to pay and sustainable margin. Include a non-contributor cohort without requiring participation, and collect objections to sharing; abandon or revise the model if trust, privacy or economics do not support it.
+
+### Competitive hypothesis: a cumulative learning advantage
+
+The cooperative could create a learning flywheel: more consenting studios use SoulTwin, contribute authorised and diverse learning signals, improve shared game policies and cold-start priors, and receive better models that attract more voluntary participants. A competing implementation may reproduce the algorithm but not necessarily the accumulated experience. This is a hypothesis, not an established network effect or an exclusive right to player data. Sharing must never be a condition imposed on individual players; private access remains available to studios.
+
+Test the flywheel by incrementally adding authorised, quality-controlled contributions at fixed model capacity and compute budgets. Compare against identical code trained only on the target studio's data, a public/synthetic-data baseline, and equal-volume contributions without added diversity. Use held-out players, independent studios and games; isolate game-specific policies from cross-game priors. Report style fidelity, accuracy and calibration, matches required to reach a pre-agreed quality, marginal uplift per contribution, coverage of rare styles, opt-in and retention rates, and cost of obtaining equivalent performance. Track negative transfer and removal/revocation effects; stop pooling when contributions are harmful or insufficiently authorised. A durable advantage requires demonstrable improvement and sustained contribution, not merely a large database.
 
 ## 4. Responsible data use
 
