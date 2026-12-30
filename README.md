@@ -15,6 +15,7 @@ Record → Learn → Evaluate → Adapt
 
 - Shared policy + personal style profile.
 - Versioned state/action adapters and offline evaluation.
+- Adaptive demonstration acquisition: identify the player-specific uncertainty that remains, recommend the most informative playable training situations, and test whether this yields the same style fidelity with fewer bouts than equally accessible random or coverage-based practice.
 - Local-first training; no personal data in this repository.
 - Run agents only in games that explicitly permit them.
 
