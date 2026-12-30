@@ -16,6 +16,27 @@
 
 Compare additional rules/statistical and nearest-neighbour retrieval baselines as specified by the [benchmark matrix](benchmark-matrix.md). The matrix proposes numerical decision thresholds; review and freeze them before accessing the final held-out outcomes.
 
+## Statistical sample-size planning
+
+The real-player primary endpoint is a **paired player-level** mean difference in held-out style divergence between S1 and the strongest pre-selected baseline, averaged over independent matched test bouts per player. Episodes/ticks from the same player are correlated, not independent participants. The synthetic pilot will use independent generated player identities and fixed seeds; ten seeds are repeated runs, not ten human subjects.
+
+Set two-sided significance alpha = 0.05 (95% confidence intervals), target power 0.80. Define the minimum practically important absolute effect Delta before evaluation, and estimate the standard deviation sigma_d of paired player-level differences on a development-only pilot. Standardised paired effect d = Delta / sigma_d. The approximate normal-theory planning equation is:
+
+`N = ceil(((z_(1-alpha/2) + z_(power)) / d)^2)`
+
+For alpha = 0.05 and power 0.80, the numerator is approximately 7.85. A finite-sample paired t-test requires slightly more independent players; use exact power calculation for the frozen plan.
+
+| Assumed paired effect d | Normal approximation N | Approximate paired t-test N | Recruit at 15% attrition (t-test) |
+|---|---:|---:|---:|
+| 0.8 (large) | 13 | 15 | 18 |
+| 0.5 (medium) | 32 | 34 | 40 |
+| 0.3 (small-to-medium) | 88 | 90 | 106 |
+| 0.2 (small) | 197 | 199 | 235 |
+
+Examples are planning assumptions: 100 valid independent players is a plausible initial target if a meaningful effect is around 0.3 paired standard deviations; it is not a proven requirement, and 95% confidence is not 95% style accuracy. Different endpoints, between-player randomised designs, team-clustered data or multiplicity require their own calculations.
+
+Run a small pilot (suggest 12–20 consenting independent players after a synthetic sanity check; two-person internal feasibility is not inferential evidence). Include representative styles and skill bands and hold out complete matches, opponents and seeds for each. Estimate per-player variance, within-player correlation and missing/aborted-bout rates. Freeze the primary baseline, meaningful threshold, sample size, analysis and exclusion rules using only pilot/development data. Use paired player-level inference and report player-cluster bootstrap 95% CIs. The number of training bouts per player is a separate learning-curve variable (5, 10, 30, 100, 300, 700 as feasible); allocate additional held-out bouts, not part of the training counts. Do not publish actual sample sufficiency before measurements.
+
 ## Measures
 
 - Action prediction: held-out log loss and accuracy.
