@@ -4,6 +4,12 @@
 
 Open research on modelling individual gameplay behaviour. SoulTwin aims to learn a recognisable player style from demonstrations and make it reusable through game adapters.
 
+## Mission
+Advance the art of making games by teaching machines to learn how individuals play. Give players time back and developers a reusable way to build recognisable digital twins.
+
+## Vision
+We want to explore a deeper question: how far can AI learn, preserve and transfer individual behaviour? Games are our first laboratory. Open science, shared tools and reproducible discoveries are our contribution to human progress, towards a possible technological singularity.
+
 ## Pipeline
 Record → Learn → Evaluate → Adapt
 
