@@ -38,6 +38,6 @@
 3. Evaluate cold start, profile updates, patch changes, style drift, held-out opponents and closed-loop behaviour. Keep adaptive confidence and a skill-matched nonpersonal baseline.
 4. Evaluate whether practising against a style-matched replica improves actual hold-out performance over ordinary training. Only after measured fidelity, test a second game via the same adapter interface.
 
-Commercial examples validate the use case but do not disclose enough training data, architecture or independent efficacy measurements to reproduce their systems. SoulTwin's proposed distinction is a reusable open SDK, reproducible benchmarks and explicitly permitted game integration; this remains to be demonstrated.
+Commercial examples validate the use case but do not disclose enough training data, architecture or independent efficacy measurements to reproduce their systems. SoulTwin's proposed distinction is a reusable SDK with public research and reproducible benchmarks and explicitly permitted game integration; this remains to be demonstrated. See the [proposed licensing boundary](../README.md#proposed-licensing-boundary).
 
 No results yet. No human-identifiable data published.
