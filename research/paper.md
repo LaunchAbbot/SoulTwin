@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.13 · 30 December 2026**  
+**Living research paper · v0.14 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -99,7 +99,7 @@ Set meaningful effect sizes and the primary engagement/integration endpoints aft
 
 ### Commercial hypothesis: voluntary learning cooperative
 
-A code licence alone is unlikely to provide durable differentiation if implementation is easy to reproduce. Preserve open research: publish the paper, protocols, synthetic fixtures, reproducible benchmarks and evidence, while keeping production SDK/serving implementation in a separate private repository. The research licence and rights for production code must be decided separately. No present product, revenue or defensible moat is claimed.
+A code licence alone is unlikely to provide durable differentiation if implementation is easy to reproduce. Preserve open research: publish the paper, protocols, synthetic fixtures, reproducible benchmarks and evidence, while keeping production SDK/serving implementation in a separate private repository. The proposed licensing boundary is CC BY 4.0 for original research text and cleared synthetic research artefacts; MIT for deliberately released standalone benchmark/reference code; and separate proprietary commercial terms for production SDK, integration tooling, serving code and production weights. Public research is not a licence to the production implementation or to contributed player data. See the [licensing policy](../README.md#proposed-licensing-boundary) for scope and release conditions. The proposed public grants require rights-holder approval before activation. No present product, revenue or defensible moat is claimed.
 
 Investigate two access paths: (1) free access to the production toolkit or improved models for eligible studios that voluntarily contribute explicitly authorised learning signals; (2) paid access for a studio that retains its data privately, including self-hosted deployment or optional managed service. A studio need not share its private codebase. Test what minimum contribution is actually useful; consider privacy-preserving aggregates or local training contributions, not raw player records by default. Even model updates may leak information; assess privacy/security risks, consent and governance before enabling any transfer. Studio agreement alone is not a substitute for appropriate player permissions. Clear opt-in, purpose, retention/deletion, revocation and provenance are prerequisites; do not resell personal player data.
 
