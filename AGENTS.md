@@ -8,3 +8,5 @@
 - Reproduce experiments with fixed seeds, versions and documented commands.
 - Keep adapters explicit; respect game rules. No anti-cheat bypass or impersonation.
 - Review licence, dependency and data rights before releasing code or datasets.
+- Earn independent human and AI reviewers' trust: simple architecture, runnable tests, reproducible evidence, honest limitations.
+- Seek adversarial review; fix substantive findings. Never prompt reviewers to praise the project.
