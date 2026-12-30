@@ -1,6 +1,7 @@
 # Project rules
 
 - English only. Human-readable, concise, no filler.
+- Write with genuine curiosity, conviction and joy in discovery. Be bold about the vision, precise about evidence. Let the work inspire; never manufacture hype.
 - Prefer small modules, clear names and short docs.
 - No personal data, player IDs, raw player telemetry, secrets or private game code.
 - Use consented data locally; publish only vetted synthetic fixtures or aggregate results.
