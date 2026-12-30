@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.16 · 30 December 2026**  
+**Living research paper · v0.17 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -151,6 +151,10 @@ Maturity will be assessed by passing demonstrable, cumulative gates, not by docu
 | E5 — Independent integration and transfer | A second developer or agent follows the documented adapter workflow in a materially different authorised game without rewriting core learning code; independently reproduce the benchmark within a predefined tolerance; report integration hours and regressions. |
 
 Record which gates pass, which are blocked, and links to reproducible evidence for each. Gate completion is distinct from scientific success: a working pipeline may still falsify the performance hypotheses. Publish the research evidence and safe synthetic fixtures, not private production code or player records.
+
+## Editorial quality
+
+The paper will undergo an independent editorial pass before the next review: use plain human language, brief sentences, concrete examples and consistent terms; remove redundant phrasing and separate technical detail from the quick explanation. Preserve all numerical targets, source attribution, limitations and the distinction between hypotheses and observed evidence. Review proposed wording against the prior version before publication; do not silently change claims or experimental commitments.
 
 ## Research record
 
