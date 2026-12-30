@@ -9,6 +9,9 @@
 5. Test transfer to a second permitted environment.
 6. Release reproducible code, synthetic fixtures and a paper when evidence supports it.
 
+## Living paper
+- [SoulTwin: Learning individual gameplay style](paper.md) — related work, proposed SDK, evaluation and current evidence.
+
 ## Experiments
 - [001 — Style, not strength](experiment-001.md): pre-registered synthetic benchmark.
 
