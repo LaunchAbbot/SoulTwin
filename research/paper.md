@@ -1,0 +1,58 @@
+# SoulTwin: Learning individual gameplay style
+
+**Living research paper · v0.1 · 30 December 2026**  
+**Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
+
+## Abstract
+
+Players do not merely differ in skill; they make characteristic choices. SoulTwin investigates whether a compact personal profile, combined with a shared game-specific policy, can capture these choices and reproduce them in new encounters. The goal is a reusable developer toolkit for learning gameplay behaviour from authorised demonstrations, not a separate large model per player. A particularly useful application is a sparring partner that reproduces a specific opponent's habits, strengths and mistakes. We will test that hypothesis rather than equating recognition or win rate with successful imitation.
+
+## 1. What others have shown
+
+| System | What is established | What SoulTwin takes from it |
+|---|---|---|
+| [Killer Instinct Shadows (2015)](https://news.xbox.com/en-us/2015/05/29/games-killer-instinct-season-2-shadows/) ([developer talk](https://www.gdcvault.com/play/1023291/Designing-AI-for-Competitive)) | Player-derived opponents preserve habits and characteristic mistakes; players can practise against their own shadow. | Test a simple retrieval-based imitation baseline and preserve individual weaknesses. |
+| [Tekken 8 Super Ghost Battle](https://en.bandainamcoent.eu/tekken/news/tekken-8-discover-about-super-ghost-battles) ([v2.02](https://www.bandainamcoent.com/news/tekken-8-patch-notes-v2-02)) | Opponent-specific ghosts improve through play; training, feedback and deletion are product features. | Separate validated serving profiles from updates, and let players understand and control training. |
+| [Forza Drivatar](https://news.xbox.com/en-us/2014/09/30/games-forza-horizon-2-drivatars/) | Asynchronous driving opponents reflect personal habits learned from individual and population data. | Learn across players, distinguish context from style, and allow legitimate risky behaviour. |
+| [Generative Modeling of Individual Behavior at Scale (2025)](https://arxiv.org/html/2502.14998v1) | In Rocket League, the reported player identification rate is 86.7% among 2,000 candidates using 100 reference and 100 separate query matches after population training. Next-action prediction increased from 53.1% to 56.1%. | A shared policy with personal conditioning is promising; identification, prediction and usable imitation are different tests. |
+| [Maia4All (2025)](https://arxiv.org/html/2507.21488v1) | Population prototypes and skill-informed initialisation enable individual adaptation in an evaluated 20-game chess setting. | Test cold-start priors and confidence before enough personal examples exist. |
+| [Mirror Mode (2025)](https://arxiv.org/abs/2512.11902) | Defensive imitation was more successful than offensive imitation in a turn-based test game. | Evaluate tactical components independently, and measure closed-loop performance rather than just action prediction. |
+
+Commercial products establish the use case, not a publicly reproducible algorithm or universal sample threshold. Further implementations, technical caveats and licences are in the [comparative study](comparative-study-001.md). This is a selected set of relevant references, not an exhaustive market inventory.
+
+## 2. Proposed toolkit
+
+1. **Adapt:** Each game exposes a versioned state/action contract: observations before actions, legal actions, context, outcome and rules version. Represent a variable number of players and teams, relative positions and interactions. Start with one-on-one; later test asymmetric and team encounters (1v2, 2v2, 3v1, etc.) without conflating role or numerical advantage with individual style.
+2. **Learn:** Identify behavioural patterns (movement, timing, aggression, defence, risk, contextual choices). Compare hand-defined features, nearest-neighbour retrieval, behavioural cloning and learned representations. Use a shared policy conditioned on a small personal vector; update the vector from newly authorised matches. Prompt-assisted analysis is optional, not a runtime requirement.
+3. **Measure:** Separately estimate style confidence and skill; fall back to a general policy if evidence is insufficient. Keep candidate updates separate from validated serving profiles and version them.
+4. **Recommend:** Identify poorly sampled situations or uncertain behaviours and suggest useful training bouts. The player should know how the training helps their twin. Test targeted data collection against ordinary practice with an independent holdout to rule out selection bias.
+5. **Serve:** Expose a permitted in-game sparring partner through a game adapter. The core SDK is independent of any agent protocol; a future MCP interface could make the toolkit accessible to agents.
+
+The shared machinery is reusable, not necessarily the same model or embedding across all games. Transfer between games is a research question. A 64-byte profile is a compression hypothesis, not a design constraint.
+
+## 3. Experimental plan
+
+Begin in a deterministic synthetic environment; then evaluate one expressly permitted game without modifying base game rules for the sake of the experiment. Use the open-source [imitation](https://github.com/HumanCompatibleAI/imitation) library (MIT) as a candidate for behavioural cloning, not as a complete twin system. Compare retrieval and cloning with a shared conditioned policy under identical legal actions, data and compute budgets. Verify component and model/data licences independently.
+
+- **Learning curve:** 5, 10, 30, 100, 300 and 700 bouts per profile, if data permit. Establish the useful minimum experimentally; hold out full unseen bouts, opponents and initial conditions. Include matched-skill, shuffled-profile and unconditioned controls.
+- **Evidence:** next-action log loss/accuracy; characteristic movement, defence and attack choices; blind style recognition; closed-loop behaviour and skill separately; profile size, inference latency, memory and training time. Report uncertainty, failures and negative results.
+- **Targeted training:** compare improvement against the actual held-out reference after practice against a style-matched replica versus an equally skilled generic opponent. This tests the value proposition independently of imitation.
+- **Extension:** evaluate the same adapter interface with variable player counts and later a second game; do not claim generality from a single environment.
+
+Initial runs are planned for a local Ryzen 9 7950X, 128 GB RAM and RTX 3090 (24 GB VRAM). No training time, throughput or sample-efficiency measurements yet. See the full [experimental protocol](experiment-001.md) and [hardware description](../README.md#initial-research-hardware).
+
+## 4. Responsible data use
+
+Use synthetic public fixtures first. Real profiles require clear player consent, a stated purpose, cancellation, reset and deletion. Separate incomplete demonstrations, equipment-dependent examples and training recommendations from unbiased evaluation. Never publish personal identifiers or raw private replays; release only reviewed synthetic fixtures or aggregate results. Use agents only where explicitly permitted, not for impersonation or bypassing game rules.
+
+## 5. Results and limitations
+
+**No measurements from SoulTwin yet.** The first benchmark will establish whether a personalised representation improves held-out style fidelity over equally skilled non-personal baselines. Later versions will report reproducible commands, versioned configurations, actual sample counts, hardware, uncertainty and limitations. Prior work above is evidence motivating the study, not a result of SoulTwin.
+
+**Next milestone:** deterministic replay adapter and synthetic baseline. Independent critical review is welcome.
+
+## Research record
+
+- [Research plan and sources](README.md)
+- [Six comparative investigations](comparative-study-001.md)
+- [Experiment 001: Style, not strength](experiment-001.md)
