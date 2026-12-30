@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.9 · 30 December 2026**  
+**Living research paper · v0.10 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -73,7 +73,7 @@ Begin with shared per-entity encoding and permutation-invariant masked pooling o
 
 **Partner-type hypothesis:** one player may behave differently alone, alongside a known bot or digital twin, and alongside a human partner. Represent personal style as a stable component plus contextual adaptation (partner type, reliability, role, observed behaviour); keep skill and relative team strength separate. Compare the same consenting players under matched opponent difficulty and balanced order in solo, human+bot and human+human encounters. Where possible, match partner strength and behaviour, record whether the player knows the partner type, and do not misrepresent an AI as a human. Compare profile-only vs context-conditioned policy, held-out partner identities/styles, unseen team sizes (1v2, 2v2, 3v1), and matched-role action/target/coordination measures. Test whether predictions improve on unseen partners without erasing personal traits. Use labelled partner contexts, not assumed transfer; additional evidence may be required for each mode.
 
-Measure legal-action integrity, invariance to arbitrary entity ordering, attack/defence/target choice, distance, ally support, coordination timing, context-specific style divergence, FPS and latency separately by mode. If the two-player model fails on teams, collect team-specific data and improve the adapter or relational encoder; do not claim universality based only on solo results.
+Measure legal-action integrity, invariance to arbitrary entity ordering, attack/defence/target choice, distance, ally support, coordination timing, context-specific style divergence, FPS and latency separately by mode. For team style, measure initiation rate when an attack opportunity exists, positional cover/support after an ally is threatened, opportunistic finishing of opponents already engaged by teammates, target-switch response and joint attack timing compared with chance/matched opportunities. Estimate these conditional on role, skill, health and relative position, over repeated episodes. These are in-game behaviour indicators, not claims about a person's real-world leadership or personality. If the two-player model fails on teams, collect team-specific data and improve the adapter or relational encoder; do not claim universality based only on solo results.
 
 ### Real-time performance and model optimisation
 
