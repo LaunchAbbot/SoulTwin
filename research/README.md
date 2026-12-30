@@ -12,6 +12,9 @@
 ## Experiments
 - [001 — Style, not strength](experiment-001.md): pre-registered synthetic benchmark.
 
+## Comparative investigation
+- [Six pairwise comparisons and validation experiments](comparative-study-001.md): source-checked design proposals, licence boundaries and implementation priorities.
+
 ## Prior work and lessons
 
 | Reference | Evidence | Takeaway for SoulTwin |
