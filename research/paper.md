@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.10 · 30 December 2026**  
+**Living research paper · v0.11 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -86,6 +86,16 @@ Train offline; serve a compact policy at the game's measured decision frequency,
 - **Serving:** measure model load, cold and warm p50/p95/p99 inference, CPU and GPU peak memory, missed decision deadlines and frame-rate regression on the reference hardware and target low/mid-range mobile hardware. Evaluate single-agent and concurrent/team scaling, full pipeline latency and thermal sustained performance. No remote LLM calls in the critical gameplay loop by default.
 
 Compare all variants on held-out bouts, opponent/skill-matched situations and identical legal-action projection. Plot style fidelity vs latency, memory and energy; select a non-dominated configuration that meets the actual game deadline and predeclared fidelity noninferiority margin. If no variant passes, reduce decision frequency or architecture only where game behaviour remains valid, or retain the simpler baseline. Measure before claiming speedups. See [benchmark matrix](benchmark-matrix.md).
+
+### Product-value validation
+
+A useful twin must benefit both players and game developers. Treat product value independently from offline imitation quality; do not claim engagement or commercial benefits from a synthetic benchmark.
+
+- **Players:** in the first permitted game, compare ordinary equal-skill bot practice with personalised self/opponent sparring and, in a separate test, adaptive training recommendations. Use randomly assigned or counterbalanced experiences, equivalent rewards and time, explicit AI labels and consent. Measure voluntary session return (D1/D7/D30 as appropriate), training completion and repeat use, time to independently measured skill improvement, satisfaction on a predeclared scale, and reasons for non-use. Avoid confounding reward generosity, novelty or difficulty with the twin effect.
+- **Developers:** test an AI-assisted integration flow. Given a documented game and authorised source access, a developer/agent maps the game's observations, legal actions, events and replay format to a versioned SDK adapter, generates integration scaffolding and tests, and a developer reviews the code before enabling it. Compare against implementing equivalent features independently with the same available coding-agent tools. Record developer/agent hours, token and compute usage, integration effort, defects/regressions, code changes, successful acceptance gates and time to first playable twin. Test the workflow in a second materially different permitted game.
+- **Product validation:** interview or test integrations with independent developers (not just the project's authors). Establish whether studios want a self-hosted SDK, managed training/serving or neither. Measure real adoption intent and willingness to pay for ongoing managed operation rather than assuming instructions have standalone monetary value. No sales claim until independently observed.
+
+Set meaningful effect sizes and the primary engagement/integration endpoints after a bounded pilot, freeze them before evaluating the main samples, and report acquisition bias, null results and cost alongside benefits. Prioritise improvements that actually save time or improve player experience.
 
 ## 4. Responsible data use
 
