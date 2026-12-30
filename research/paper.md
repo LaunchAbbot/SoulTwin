@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.14 · 30 December 2026**  
+**Living research paper · v0.15 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -120,6 +120,21 @@ Use synthetic public fixtures first. Real profiles require clear player consent,
 **No measurements from SoulTwin yet.** The first benchmark will establish whether a personalised representation improves held-out style fidelity over equally skilled non-personal baselines. Later versions will report reproducible commands, versioned configurations, actual sample counts, hardware, uncertainty and limitations. Prior work above is evidence motivating the study, not a result of SoulTwin.
 
 **Next milestone:** deterministic replay adapter and synthetic baseline. Independent critical review is welcome.
+
+## Engineering maturity: evidence gates
+
+Maturity will be assessed by passing demonstrable, cumulative gates, not by documentation volume or an arbitrarily assigned reviewer score. Every gate requires a dated run, pinned revision, versioned inputs and recorded pass/fail evidence. Proposed acceptance criteria; no gate beyond the research plan is claimed passed.
+
+| Gate | Demonstrable acceptance evidence |
+|---|---|
+| E0 — Research design | Versioned hypotheses, baselines, metric definitions, data contracts and acceptance thresholds; record assumptions and limitations. |
+| E1 — Reproducible pipeline | Clean checkout builds from locked dependencies in a documented environment; one command runs a deterministic synthetic smoke test; CI checks schema, parser, feature extraction, training and evaluation. |
+| E2 — Replay integration | Authorised completed game replays parse into the state/action contract with actor/target ownership, timing, version and legal-action validation; malformed or incomplete records fail safely; audit test cases and verify no physics changes. |
+| E3 — Working twin | Train and reload a versioned model/profile; run end-to-end in a permitted game mode with held-out evaluation against B0–B4 and unpersonalised/shuffled controls; measure style accuracy, sample efficiency, training time and memory. |
+| E4 — Runtime, reliability and safety | Profile inference p95/p99, memory and frame-time against the pre-agreed decision budget on target hardware; run load, fallback, recovery and invalid-action tests. Verify consent, opt-out, profile deletion, versioning and rollback. No unreconciled critical failures. |
+| E5 — Independent integration and transfer | A second developer or agent follows the documented adapter workflow in a materially different authorised game without rewriting core learning code; independently reproduce the benchmark within a predefined tolerance; report integration hours and regressions. |
+
+Record which gates pass, which are blocked, and links to reproducible evidence for each. Gate completion is distinct from scientific success: a working pipeline may still falsify the performance hypotheses. Publish the research evidence and safe synthetic fixtures, not private production code or player records.
 
 ## Research record
 
