@@ -12,6 +12,9 @@
 ## Living paper
 - [SoulTwin: Learning individual gameplay style](paper.md) — related work, proposed SDK, evaluation and current evidence.
 
+## Benchmark matrix
+- [Measurable advantages over alternatives](benchmark-matrix.md) — baselines, metrics, proposed success thresholds and reporting contract.
+
 ## Experiments
 - [001 — Style, not strength](experiment-001.md): pre-registered synthetic benchmark.
 
