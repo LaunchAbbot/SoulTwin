@@ -1,11 +1,27 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.15 · 30 December 2026**  
+**Living research paper · v0.16 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
 
 Players do not merely differ in skill; they make characteristic choices. SoulTwin investigates whether a compact personal profile, combined with a shared game-specific policy, can capture these choices and reproduce them in new encounters. The goal is a reusable developer toolkit for learning gameplay behaviour from authorised demonstrations, not a separate large model per player. A particularly useful application is a sparring partner that reproduces a specific opponent's habits, strengths and mistakes. We will test that hypothesis rather than equating recognition or win rate with successful imitation.
+
+## SoulTwin in one minute
+
+```mermaid
+flowchart LR
+    R["Completed game replays"] --> A["Game adapter"]
+    A --> P["Personal style profile + shared game policy"]
+    P --> T["Playable digital twin"]
+    P --> S["Style and skill feedback"]
+    P --> Q["Recommended next practice"]
+    Q --> R
+```
+
+**Example: Ragdoll Souls.** A player's existing Fair Fight replay records what happened in a completed battle. The first adapter translates authorised records into examples of game state and player choices. Suppose a player typically closes the distance, attacks early and rarely blocks. SoulTwin learns these preferences while separately estimating how well the player executes them. A shared game policy learns how the game works; the compact personal profile describes how this particular player tends to act. The two together drive a proposed sparring twin. The player can also see a readable style profile and, where appropriate, receive a suggested practice bout: for example, fighting a defensive opponent if that context is underrepresented. Each completed practice bout can contribute new authorised evidence and improve the profile.
+
+The existing replay mechanism and draft player-profiling design are starting points, not proof of this pipeline. Verify that replay records contain the required state/action timing and context before training; measure actual bytes per replay/profile rather than asserting a size. The twin, profile visualisation and adaptive recommendations are planned capabilities. The shared policy should not be confused with a separate model for every player.
 
 ## 1. What others have shown
 
