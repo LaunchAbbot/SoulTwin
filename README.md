@@ -18,8 +18,13 @@ Record → Learn → Evaluate → Adapt
 - Local-first training; no personal data in this repository.
 - Run agents only in games that explicitly permit them.
 
+## Initial research hardware
+
+The planned local development and training baseline is a single AMD Ryzen 9 7950X (16 cores), 128 GB RAM (124 GiB available to Linux), and NVIDIA GeForce RTX 3090 (24 GB VRAM). This hardware configuration has been verified; SoulTwin training and performance measurements on it are not yet complete. Start with offline replay processing, small models and reproducible synthetic benchmarks. Consider rented accelerators only if measured compute or memory requirements justify them.
+
 ## Use cases
 - Recognisable asynchronous rivals and self-sparring.
+- Opponent-specific sparring to test whether an individual style replica can help players prepare for specific opponents (research hypothesis).
 - Player-authorised delegation of repetitive gameplay, where explicitly supported.
 - Developer SDK for game-specific adapters; first, validate one real game.
 
