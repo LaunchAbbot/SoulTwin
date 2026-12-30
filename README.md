@@ -25,7 +25,7 @@ The planned local development and training baseline is a single AMD Ryzen 9 7950
 ## Use cases
 - Recognisable asynchronous rivals and self-sparring.
 - Opponent-specific sparring to test whether an individual style replica can help players prepare for specific opponents (research hypothesis).
-- Personalised short-gap network prediction: predict likely motion during brief latency or packet loss, reconcile with authoritative input; research hypothesis, not simulated competitive actions.
+- Personalised network resilience: predict motion during short delays; with explicit player opt-in and game-mode rules, allow a validated digital twin to temporarily take over when disconnected. Research hypotheses; measure fairness and accuracy.
 - Player-authorised delegation of repetitive gameplay, where explicitly supported.
 - Developer SDK for game-specific adapters; first, validate one real game.
 
