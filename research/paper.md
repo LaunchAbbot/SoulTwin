@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.11 · 30 December 2026**  
+**Living research paper · v0.12 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -96,6 +96,14 @@ A useful twin must benefit both players and game developers. Treat product value
 - **Product validation:** interview or test integrations with independent developers (not just the project's authors). Establish whether studios want a self-hosted SDK, managed training/serving or neither. Measure real adoption intent and willingness to pay for ongoing managed operation rather than assuming instructions have standalone monetary value. No sales claim until independently observed.
 
 Set meaningful effect sizes and the primary engagement/integration endpoints after a bounded pilot, freeze them before evaluating the main samples, and report acquisition bias, null results and cost alongside benefits. Prioritise improvements that actually save time or improve player experience.
+
+### Commercial hypothesis: voluntary learning cooperative
+
+A code licence alone is unlikely to provide durable differentiation if implementation is easy to reproduce. Preserve open research: publish the paper, protocols, synthetic fixtures, reproducible benchmarks and evidence, while keeping production SDK/serving implementation in a separate private repository. The research licence and rights for production code must be decided separately. No present product, revenue or defensible moat is claimed.
+
+Investigate two access paths: (1) free access to the production toolkit or improved models for eligible studios that voluntarily contribute explicitly authorised learning signals; (2) paid access for a studio that retains its data privately, including self-hosted deployment or optional managed service. A studio need not share its private codebase. Test what minimum contribution is actually useful; consider privacy-preserving aggregates or local training contributions, not raw player records by default. Even model updates may leak information; assess privacy/security risks, consent and governance before enabling any transfer. Studio agreement alone is not a substitute for appropriate player permissions. Clear opt-in, purpose, retention/deletion, revocation and provenance are prerequisites; do not resell personal player data.
+
+Hypothesised value is a continuously validated learning system, permissioned diverse data, adapter ecosystem and lower integration/operating cost, not secrecy alone. Test whether participants actually benefit from pooled permitted learning versus a local-only baseline and whether independent studios will adopt or pay. Measure qualified adoption, opt-in/opt-out, data quality and useful contribution, uplift on held-out games, compute and support cost per active profile, willingness to pay and sustainable margin. Include a non-contributor cohort without requiring participation, and collect objections to sharing; abandon or revise the model if trust, privacy or economics do not support it.
 
 ## 4. Responsible data use
 
