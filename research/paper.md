@@ -1,6 +1,6 @@
 # SoulTwin: Learning individual gameplay style
 
-**Living research paper · v0.1 · 30 December 2026**  
+**Living research paper · v0.2 · 30 December 2026**  
 **Status:** research proposal and related-work synthesis. No SoulTwin benchmark results yet.
 
 ## Abstract
@@ -40,6 +40,10 @@ Begin in a deterministic synthetic environment; then evaluate one expressly perm
 - **Extension:** evaluate the same adapter interface with variable player counts and later a second game; do not claim generality from a single environment.
 
 Initial runs are planned for a local Ryzen 9 7950X, 128 GB RAM and RTX 3090 (24 GB VRAM). No training time, throughput or sample-efficiency measurements yet. See the full [experimental protocol](experiment-001.md) and [hardware description](../README.md#initial-research-hardware).
+
+### Future application: personalised network prediction
+
+During short network delays, a player-conditioned model could predict plausible movement more accurately than generic extrapolation. Compare it with last-input, constant-velocity and ordinary prediction baselines under controlled delay, jitter and packet loss. Measure positional error, correction jumps, tail latency, and fairness across styles. Predictions remain temporary and non-authoritative: reconcile with confirmed input and game state, never award damage, results or rating from an invented action. Fall back when confidence is low or disconnection exceeds the validated horizon. This is a research hypothesis, not an implemented network feature or a claim of lag-free play.
 
 ## 4. Responsible data use
 
