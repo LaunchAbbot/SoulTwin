@@ -9,6 +9,9 @@
 5. Test transfer to a second permitted environment.
 6. Release reproducible code, synthetic fixtures and a paper when evidence supports it.
 
+## Experiments
+- [001 — Style, not strength](experiment-001.md): pre-registered synthetic benchmark.
+
 ## Prior work
 - [Killer Instinct Shadows](https://news.xbox.com/en-us/2015/05/29/games-killer-instinct-season-2-shadows/)
 - [Tekken Ghost](https://www.bandainamcoent.com/news/tekken-8-patch-notes-v2-02)
