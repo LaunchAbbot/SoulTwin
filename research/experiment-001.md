@@ -14,6 +14,8 @@
 - Train on 5, 10, 30, 100, 300 and 700 complete episodes per style. Hold out complete episodes, opponents and seeds; never split adjacent ticks across train and test. Freeze test data and parameters before evaluation.
 - Run 10 fixed seeds; record sample count, training time, inference latency, memory and failures.
 
+Compare additional rules/statistical and nearest-neighbour retrieval baselines as specified by the [benchmark matrix](benchmark-matrix.md). The matrix proposes numerical decision thresholds; review and freeze them before accessing the final held-out outcomes.
+
 ## Measures
 
 - Action prediction: held-out log loss and accuracy.
